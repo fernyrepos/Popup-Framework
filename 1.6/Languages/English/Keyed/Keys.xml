@@ -3,9 +3,9 @@
 	<PF_PreviousButton>Previous</PF_PreviousButton>
 	<PF_NextButton>Next</PF_NextButton>
 	<PF_DoneButton>Done</PF_DoneButton>
-	<PF_EnablePopups>Enable Popups</PF_EnablePopups>
+	<PF_EnablePopups>Enable popups</PF_EnablePopups>
 	<PF_ResetClientPopups>Reset all popup knowledge for client</PF_ResetClientPopups>
 	<PF_ResetWorldPopups>Reset all popup knowledge for this save</PF_ResetWorldPopups>
 	<PF_PopupKnowledgeReset>All popup knowledge reset.</PF_PopupKnowledgeReset>
-	<PF_PopupKnowledgeResetWorld>All popup knowledge reset for this world.</PF_PopupKnowledgeResetWorld>
+	<PF_PopupKnowledgeResetWorld>All popup knowledge reset for this save.</PF_PopupKnowledgeResetWorld>
 </LanguageData>

@@ -32,11 +32,11 @@
 		<defName>ModsPopup</defName>
 		<title>Mods Available!</title>
 		<description>You can enhance your gameplay experience with mods. Browse and install mods to customize your RimWorld experience.</description>
-		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
-		<dimensions>(400, 300)</dimensions>
+		<iconPath>bigtest</iconPath>
+		<dimensions>(1200, 500)</dimensions>
 		<orientationStyle>Right</orientationStyle>
 		<closeable>true</closeable>
-		<oneTime>true</oneTime>
+		<oneTime>false</oneTime>
 		<saveToClient>true</saveToClient>
 		<trigger>OnModsButton</trigger>
 	</PopupFramework.PopupDef>
