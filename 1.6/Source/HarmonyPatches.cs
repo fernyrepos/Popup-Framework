@@ -53,15 +53,12 @@ namespace PopupFramework
 		}
 	}
 
-	[HarmonyPatch(typeof(Thing), nameof(Thing.SpawnSetup))]
-	public static class Thing_SpawnSetup_Patch
+	[HarmonyPatch(typeof(Frame), nameof(Frame.CompleteConstruction))]
+	public static class Frame_CompleteConstruction_Patch
 	{
-		public static void Postfix(Thing __instance, bool respawningAfterLoad)
+		public static void Postfix(Frame __instance)
 		{
-			if (!respawningAfterLoad)
-			{
-				PopupUtility.TryShowPopup(__instance.def);
-			}
+			PopupUtility.TryShowPopup(__instance.def.entityDefToBuild);
 		}
 	}
 
