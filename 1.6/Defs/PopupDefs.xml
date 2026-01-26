@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<PopupFramework.PopupDef>
+		<defName>GameStartupPopup</defName>
+		<title>Welcome to RimWorld!</title>
+		<description>Welcome to RimWorld! Your colonists are beginning their journey on a new world. They must survive and thrive in this challenging environment.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<customButtonLabel>Learn More</customButtonLabel>
+		<customButtonWebLink>https://github.com/fernyrepos/Popup-Framework</customButtonWebLink>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>OnGameStartup</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>NewColonyPopup</defName>
+		<title>New Colony Selection!</title>
+		<description>You are selecting a scenario to start a new game. Choose from various starting conditions and challenges for your colonists.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(400, 300)</dimensions>
+		<orientationStyle>Left</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>OnNewColonyButton</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>ModsPopup</defName>
+		<title>Mods Available!</title>
+		<description>You can enhance your gameplay experience with mods. Browse and install mods to customize your RimWorld experience.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(400, 300)</dimensions>
+		<orientationStyle>Right</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>OnModsButton</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>OptionsPopup</defName>
+		<title>Options Changed!</title>
+		<description>Adjust your game settings to optimize your RimWorld experience. Changes take effect immediately.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(450, 250)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>false</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>OnOptionsButton</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>CreateWorldPopup</defName>
+		<title>World Configuration</title>
+		<description>You are configuring world parameters. Adjust settings to create a world that matches your preferred playstyle.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<customButtonLabel>Next</customButtonLabel>
+		<customButtonPopupDefLink>CreateWorldPopup2</customButtonPopupDefLink>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>OnCreateWorld</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>CreateWorldPopup2</defName>
+		<title>World Configuration</title>
+		<description>Continue configuring your world settings. You can adjust parameters such as world size, temperature, rainfall, and more.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<customButtonLabel>Back</customButtonLabel>
+		<customButtonPopupDefLink>CreateWorldPopup</customButtonPopupDefLink>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>WorldPresetPopup</defName>
+		<title>World Preset Selected</title>
+		<description>Your world preset has been selected. This determines the size, difficulty, and characteristics of your world.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<nextPopupDef>WorldPresetPopup2</nextPopupDef>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>OnWorldPreset</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>WorldPresetPopup2</defName>
+		<title>World Preset Confirmation</title>
+		<description>Your world settings are ready. Confirm to generate your new world where your colonists will live and die.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<previousPopupDef>WorldPresetPopup</previousPopupDef>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>ElectricityPopup</defName>
+		<title>Electricity Unlocked!</title>
+		<description>You have researched electricity! Build generators, lights, and powered buildings to advance your colony.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<customButtonLabel>Learn More</customButtonLabel>
+		<customButtonWebLink>https://github.com/fernyrepos/Popup-Framework</customButtonWebLink>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>MachiningPopup</defName>
+		<title>Machining Unlocked!</title>
+		<description>You have learned machining! Craft superior weapons, tools, and mechanoid parts at machining tables.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(400, 300)</dimensions>
+		<orientationStyle>Left</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>MicroelectronicsBasicsPopup</defName>
+		<title>Microelectronics Unlocked!</title>
+		<description>You have mastered microelectronics basics! Build advanced electronics, components, and high-tech devices.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(400, 300)</dimensions>
+		<orientationStyle>Right</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>RaidPopup</defName>
+		<title>Raid Incoming!</title>
+		<description>Hostile forces are approaching! Prepare defenses and protect your colonists and resources.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(450, 250)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>false</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>TraderPopup</defName>
+		<title>Trader Arrived!</title>
+		<description>A trading caravan has arrived. Exchange goods and resources with visiting merchants.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<customButtonLabel>Next</customButtonLabel>
+		<customButtonPopupDefLink>TraderPopup2</customButtonPopupDefLink>
+		<nextPopupDef>TraderPopup2</nextPopupDef>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>TraderPopup2</defName>
+		<title>Trader Information</title>
+		<description>Explore trade opportunities with visiting caravans. Good deals can help your colony prosper.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<customButtonLabel>Back</customButtonLabel>
+		<customButtonPopupDefLink>TraderPopup</customButtonPopupDefLink>
+		<previousPopupDef>TraderPopup</previousPopupDef>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>ArchitectPopup</defName>
+		<title>Architect Menu</title>
+		<description>Design and plan your colony layout. Efficient planning leads to a thriving, organized settlement.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<nextPopupDef>ArchitectPopup2</nextPopupDef>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>ArchitectPopup2</defName>
+		<title>Architect Menu Continued</title>
+		<description>Plan your construction projects carefully. Proper organization ensures efficient resource usage and worker productivity.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<previousPopupDef>ArchitectPopup</previousPopupDef>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>ElephantPopup</defName>
+		<title>Elephant Spotted!</title>
+		<description>A massive elephant has been sighted. These creatures are generally peaceful but can be dangerous if threatened.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(800, 600)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>MuffaloPopup</defName>
+		<title>Muffalo Spotted!</title>
+		<description>You've encountered muffalos. These docile creatures can be tamed for meat, leather, and milk.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(300, 200)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>WorkPopup</defName>
+		<title>Work Menu</title>
+		<description>Assign work priorities to your colonists. Efficient work distribution is crucial for colony success.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>CrashlandedPopup</defName>
+		<title>Crashlanded Scenario</title>
+		<description>You have selected the Crashlanded scenario. Your colonists will start after a crash-landing with limited supplies and immediate survival needs.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<customButtonLabel>Continue</customButtonLabel>
+		<customButtonPopupDefLink>SurvivalBasicsPopup</customButtonPopupDefLink>
+		<nextPopupDef>SurvivalBasicsPopup</nextPopupDef>
+		<closeable>false</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>SurvivalBasicsPopup</defName>
+		<title>Survival Basics</title>
+		<description>In the Crashlanded scenario, your colonists will face immediate survival challenges. Focus on securing food, shelter, and medical care to keep everyone alive.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+</Defs>
