@@ -1,5 +1,6 @@
-using UnityEngine;
+﻿using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace PopupFramework
 {
@@ -14,11 +15,14 @@ namespace PopupFramework
 	{
 		None,
 		OnGameStartup,
+		OnColonyStartup,
 		OnNewColonyButton,
 		OnModsButton,
 		OnOptionsButton,
+		OnModOptions,
 		OnCreateWorld,
-		OnWorldPreset
+		OnWorldPreset,
+		OnGrowingZonePlaced
 	}
 
 	public class PopupDef : Def
@@ -52,6 +56,10 @@ namespace PopupFramework
 		public bool saveToClient;
 
 		public PopupTrigger trigger = PopupTrigger.None;
+
+		public int delay;
+		
+		public SoundDef sound;
 
 		[NoTranslate]
 		public string iconPath;

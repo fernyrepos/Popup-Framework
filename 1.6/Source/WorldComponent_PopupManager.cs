@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -37,7 +38,7 @@ namespace PopupFramework
 			{
 				return;
 			}
-
+			
 			for (int i = queuedPopups.Count - 1; i >= 0; i--)
 			{
 				queuedPopups[i].ticksRemaining--;

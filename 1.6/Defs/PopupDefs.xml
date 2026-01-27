@@ -3,15 +3,15 @@
 	<PopupFramework.PopupDef>
 		<defName>GameStartupPopup</defName>
 		<title>Welcome to RimWorld!</title>
-		<description>Welcome to RimWorld! Your colonists are beginning their journey on a new world. They must survive and thrive in this challenging environment.</description>
+		<description>Welcome to RimWorld! This is the game startup.</description>
 		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
-		<dimensions>(500, 300)</dimensions>
+		<dimensions>(700, 500)</dimensions>
 		<orientationStyle>Center</orientationStyle>
 		<customButtonLabel>Learn More</customButtonLabel>
 		<customButtonWebLink>https://github.com/fernyrepos/Popup-Framework</customButtonWebLink>
 		<closeable>true</closeable>
 		<oneTime>true</oneTime>
-		<saveToClient>false</saveToClient>
+		<saveToClient>true</saveToClient>
 		<trigger>OnGameStartup</trigger>
 	</PopupFramework.PopupDef>
 
@@ -292,6 +292,57 @@
 		<oneTime>true</oneTime>
 		<saveToClient>true</saveToClient>
 		<trigger>None</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>ColonyStartupPopup</defName>
+		<title>Colony Startup!</title>
+		<description>Your new colony is ready to begin! Set up your initial structures and assign your colonists to essential tasks.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>OnColonyStartup</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>ModOptionsPopup</defName>
+		<title>Mod Options Opened!</title>
+		<description>You have opened the mod options menu. Here you can adjust settings for installed mods.</description>
+		<iconPath>bigtest</iconPath>
+		<dimensions>(450, 250)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>false</oneTime>
+		<saveToClient>true</saveToClient>
+		<trigger>OnModOptions</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>GrowingZonePlacedPopup</defName>
+		<title>Plant Growing Zone Placed!</title>
+		<description>You have placed a growing zone for crops. Ensure the area has good soil fertility and adequate lighting for optimal growth.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>false</oneTime>
+		<saveToClient>false</saveToClient>
+		<trigger>OnGrowingZonePlaced</trigger>
+	</PopupFramework.PopupDef>
+
+	<PopupFramework.PopupDef>
+		<defName>CassandraSelectedPopup</defName>
+		<title>Cassandra Selected!</title>
+		<description>You have selected Cassandra as your storyteller. She will shape events and challenges throughout your RimWorld experience with a balanced approach.</description>
+		<iconPath>Things/Item/Drug/Beer/Beer_a</iconPath>
+		<dimensions>(500, 300)</dimensions>
+		<orientationStyle>Center</orientationStyle>
+		<closeable>true</closeable>
+		<oneTime>true</oneTime>
+		<saveToClient>true</saveToClient>
 	</PopupFramework.PopupDef>
 
 </Defs>
