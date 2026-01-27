@@ -1,4 +1,5 @@
 using System;
+using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -41,16 +42,43 @@ namespace PopupFramework
 			Rect contentRect = new Rect(0, 0, inRect.width, footerY - 10f);
 
 			Text.Font = GameFont.Medium;
-			Text.Anchor = TextAnchor.MiddleCenter;
-			Widgets.Label(new Rect(0, 0, inRect.width, 40f), popupDef.title);
+			Text.Anchor = TextAnchor.UpperCenter;
+			Widgets.Label(new Rect(0, 0, inRect.width, 28f), popupDef.title);
 			Text.Anchor = TextAnchor.UpperLeft;
 
 			bool hasPrevious = popupDef.previousPopupDef != null;
 			bool hasNext = popupDef.nextPopupDef != null;
 			bool showDone = popupDef.closeable && !hasNext;
 
-			Rect bodyRect = new Rect(0, 50f, contentRect.width, contentRect.height - 50f);
+			float checkboxReservedHeight = !popupDef.oneTime ? 25f : 0f;
+			Rect bodyRect = new Rect(0, 40f, contentRect.width, contentRect.height - 30f - checkboxReservedHeight);
+
 			DrawContent(bodyRect, popupDef.orientationStyle, footerY, hasPrevious, hasNext || showDone);
+			if (!popupDef.oneTime)
+			{
+				float checkboxHeight = 20f;
+				float checkboxY = footerY - checkboxHeight - 5f;
+				Rect checkRect = new Rect(20f, checkboxY, 120f, checkboxHeight);
+				Text.Font = GameFont.Tiny;
+				TextAnchor anchor = Text.Anchor;
+				Text.Anchor = TextAnchor.MiddleLeft;
+				Widgets.Label(checkRect, "PF_DontShowAgain".Translate());
+				if (Widgets.ButtonInvisible(checkRect))
+				{
+					dontShowAgain = !dontShowAgain;
+					if (dontShowAgain)
+					{
+						SoundDefOf.Checkbox_TurnedOn.PlayOneShotOnCamera();
+					}
+					else
+					{
+						SoundDefOf.Checkbox_TurnedOff.PlayOneShotOnCamera();
+					}
+				}
+				Widgets.Checkbox(new Vector2(checkRect.x + checkRect.width - 12f, checkRect.y + (checkRect.height - 12f) / 2f), ref dontShowAgain, size: 12);
+				Text.Anchor = anchor;
+				Text.Font = GameFont.Small;
+			}
 			DrawFooterNav(footerRect);
 		}
 
@@ -62,20 +90,22 @@ namespace PopupFramework
 			if (orientation == PopupOrientation.Center)
 			{
 				bool hasCustomButton = !popupDef.customButtonLabel.NullOrEmpty();
-				float descHeight = 80f;
-				float descBottomMargin = 20f;
-				float descY = rect.yMax - descHeight - descBottomMargin;
+				float descHeight = 50f;
+				float descY = rect.y + rect.height - descHeight;
 				textRect = new Rect(rect.x + padding, descY, rect.width - padding * 2, descHeight);
-				float iconSpaceHeight = descY - rect.y - padding * 2;
-				float iconHeight = iconSpaceHeight;
+
+				float availableHeight = descY - rect.y ;
+				float availableWidth = rect.width;
+				float iconHeight = availableHeight;
 				float iconWidth = iconHeight * 1.5f;
-				if (iconWidth > rect.width - padding * 2)
+				if (iconWidth > availableWidth)
 				{
-					iconWidth = rect.width - padding * 2;
+					iconWidth = availableWidth;
 					iconHeight = iconWidth / 1.5f;
 				}
-				float iconX = (rect.width - iconWidth) / 2f;
-				float iconY = rect.y + (iconSpaceHeight - iconHeight) / 2f;
+
+				float iconX = rect.x + (rect.width - iconWidth) / 2f;
+				float iconY = rect.y;
 				iconRect = new Rect(iconX, iconY, iconWidth, iconHeight);
 
 				DrawIcon(iconRect);
@@ -90,36 +120,31 @@ namespace PopupFramework
 
 					float btnCenterY = footerY + (50f - buttonHeight) / 2f;
 
+					Rect buttonRect;
 					if (hasPrevious && hasNext)
 					{
 						float totalWidth = buttonWidth * 3 + btnGap * 2;
 						float startX = (rect.width - totalWidth) / 2f;
 						float buttonX = startX + buttonWidth + btnGap;
 
-						Rect buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
-						DrawCustomButton(buttonRect);
+						buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
 					}
 					else if (hasNext)
 					{
 						float buttonX = btnMargin;
-
-						Rect buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
-						DrawCustomButton(buttonRect);
+						buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
 					}
 					else if (hasPrevious)
 					{
 						float buttonX = rect.width - buttonWidth - btnMargin;
-
-						Rect buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
-						DrawCustomButton(buttonRect);
+						buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
 					}
 					else
 					{
 						float buttonX = (rect.width - buttonWidth) / 2f;
-
-						Rect buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
-						DrawCustomButton(buttonRect);
+						buttonRect = new Rect(buttonX, btnCenterY, buttonWidth, buttonHeight);
 					}
+					DrawCustomButton(buttonRect);
 				}
 			}
 			else
@@ -195,19 +220,14 @@ namespace PopupFramework
 			float btnWidth = 140f;
 			float btnHeight = 40f;
 			float centerY = (rect.height - btnHeight) / 2f;
-			if (!popupDef.oneTime)
-			{
-				Rect checkRect = new Rect(rect.x + 20f, rect.y + centerY, 150f, 24f);
-				Widgets.CheckboxLabeled(checkRect, "PF_DontShowAgain".Translate(), ref dontShowAgain);
-			}
+
 			bool hasPrevious = popupDef.previousPopupDef != null;
 			bool hasNext = popupDef.nextPopupDef != null;
 			bool showDone = popupDef.closeable && !hasNext;
-			float navStartX = (!popupDef.oneTime) ? 180f : 20f;
 
 			if (hasPrevious)
 			{
-				Rect prevRect = new Rect(navStartX, rect.y + centerY, btnWidth, btnHeight);
+				Rect prevRect = new Rect(20f, rect.y + centerY, btnWidth, btnHeight);
 				if (Widgets.ButtonText(prevRect, "PF_PreviousButton".Translate()))
 				{
 					Close(false);
