@@ -30,7 +30,7 @@
 
 	<PopupFramework.PopupDef>
 		<defName>ModsPopup</defName>
-		<title>Mods Available!</title>
+		<title>Mods menu!</title>
 		<description>You can enhance your gameplay experience with mods. Browse and install mods to customize your RimWorld experience.</description>
 		<iconPath>bigtest</iconPath>
 		<dimensions>(1200, 500)</dimensions>
