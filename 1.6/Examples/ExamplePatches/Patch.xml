@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 
 <Patch>
 	<Operation Class="PatchOperationAddModExtension">
@@ -100,5 +100,15 @@
 			</li>
 		</value>
 	</Operation>
-	
+
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/StorytellerDef[defName = "Cassandra"]</xpath>
+		<value>
+			<li Class="PopupFramework.ShowPopupExtension">
+				<popupDef>CassandraSelectedPopup</popupDef>
+				<tickDelay>0</tickDelay>
+			</li>
+		</value>
+	</Operation>
+
 </Patch>

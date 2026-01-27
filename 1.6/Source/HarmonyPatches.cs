@@ -5,12 +5,33 @@ using Verse;
 
 namespace PopupFramework
 {
+	[HarmonyPatch(typeof(UIRoot_Entry), nameof(UIRoot_Entry.Init))]
+	public static class UIRoot_Entry_Init_Patch
+	{
+		public static void Postfix()
+		{
+			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnGameStartup);
+		}
+	}
+
 	[HarmonyPatch(typeof(Game), nameof(Game.InitNewGame))]
 	public static class Game_InitNewGame_Patch
 	{
 		public static void Postfix()
 		{
-			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnGameStartup);
+			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnColonyStartup);
+		}
+	}
+
+	[HarmonyPatch(typeof(Page_SelectStoryteller), nameof(Page_SelectStoryteller.CanDoNext))]
+	public static class Page_SelectStoryteller_CanDoNext_Patch
+	{
+		public static void Postfix(bool __result)
+		{
+			if (__result)
+			{
+				PopupUtility.TryShowPopup(Current.Game.storyteller.def);
+			}
 		}
 	}
 
@@ -31,7 +52,7 @@ namespace PopupFramework
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnModsButton);
 		}
 	}
-
+	
 	[HarmonyPatch(typeof(Window), nameof(Window.PreOpen))]
 	public static class Window_PreOpen_Patch
 	{
@@ -40,6 +61,10 @@ namespace PopupFramework
 			if (__instance is Dialog_Options)
 			{
 				PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnOptionsButton);
+			}
+			else if (__instance is Dialog_ModSettings)
+			{
+				PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnModOptions);
 			}
 		}
 	}
@@ -50,6 +75,18 @@ namespace PopupFramework
 		public static void Postfix()
 		{
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnCreateWorld);
+		}
+	}
+	
+	[HarmonyPatch(typeof(Zone), nameof(Zone.PostRegister))]
+	public static class Zone_PostRegister_Patch
+	{
+		public static void Postfix(Zone __instance)
+		{
+			if (__instance is Zone_Growing)
+			{
+				PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnGrowingZonePlaced);
+			}
 		}
 	}
 
@@ -142,6 +179,36 @@ namespace PopupFramework
 		public static void Postfix(MainButtonWorker __instance)
 		{
 			PopupUtility.TryShowPopup(__instance.def);
+		}
+	}
+
+	[HarmonyPatch(typeof(WindowStack), nameof(WindowStack.Add))]
+	public static class WindowStack_Add_Patch
+	{
+		public static void Postfix(Window window)
+		{
+			if (PopupUtility.DiscoveriesActive && window.GetType() == PopupUtility.DiscoveryWindowType)
+			{
+				var openPopup = Find.WindowStack.WindowOfType<Dialog_Popup>();
+				if (openPopup != null)
+				{
+					openPopup.wasDeferred = true;
+					openPopup.Close(false);
+					PopupUtility.Requeue(openPopup.popupDef);
+				}
+			}
+		}
+	}
+
+	[HarmonyPatch(typeof(Window), nameof(Window.PostClose))]
+	public static class Window_PostClose_Patch
+	{
+		public static void Postfix(Window __instance)
+		{
+			if (PopupUtility.DiscoveriesActive && __instance.GetType() == PopupUtility.DiscoveryWindowType)
+			{
+				PopupUtility.ShowNextPopup();
+			}
 		}
 	}
 

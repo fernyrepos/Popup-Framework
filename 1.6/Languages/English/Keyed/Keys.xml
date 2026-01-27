@@ -8,4 +8,5 @@
 	<PF_ResetWorldPopups>Reset all popup knowledge for this save</PF_ResetWorldPopups>
 	<PF_PopupKnowledgeReset>All popup knowledge reset.</PF_PopupKnowledgeReset>
 	<PF_PopupKnowledgeResetWorld>All popup knowledge reset for this save.</PF_PopupKnowledgeResetWorld>
+	<PF_DontShowAgain>Don't show again</PF_DontShowAgain>
 </LanguageData>
