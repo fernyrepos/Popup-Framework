@@ -13,16 +13,16 @@ namespace PopupFramework
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnGameStartup);
 		}
 	}
-
-	[HarmonyPatch(typeof(Game), nameof(Game.InitNewGame))]
-	public static class Game_InitNewGame_Patch
+	
+	[HarmonyPatch(typeof(WindowStack), nameof(WindowStack.Notify_GameStartDialogClosed))]
+	public static class WindowStack_Notify_GameStartDialogClosed_Patch
 	{
 		public static void Postfix()
 		{
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnColonyStartup);
 		}
 	}
-
+	
 	[HarmonyPatch(typeof(Page_SelectStoryteller), nameof(Page_SelectStoryteller.CanDoNext))]
 	public static class Page_SelectStoryteller_CanDoNext_Patch
 	{
@@ -61,10 +61,6 @@ namespace PopupFramework
 			if (__instance is Dialog_Options)
 			{
 				PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnOptionsButton);
-			}
-			else if (__instance is Dialog_ModSettings)
-			{
-				PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnModOptions);
 			}
 		}
 	}
@@ -209,6 +205,20 @@ namespace PopupFramework
 			{
 				PopupUtility.ShowNextPopup();
 			}
+		}
+	}
+
+	[HarmonyPatch(typeof(Dialog_Options), nameof(Dialog_Options.DoCategoryRow))]
+	public static class Dialog_Options_DoCategoryRow_Patch
+	{
+		private static OptionCategoryDef lastCategory;
+		public static void Postfix(Dialog_Options __instance)
+		{
+			if (__instance.selectedCategory == OptionCategoryDefOf.Mods && lastCategory != OptionCategoryDefOf.Mods)
+			{
+				PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnModOptions);
+			}
+			lastCategory = __instance.selectedCategory;
 		}
 	}
 
