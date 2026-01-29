@@ -119,8 +119,7 @@ namespace PopupFramework
 			Text.Font = GameFont.Small;
 			Text.Anchor = TextAnchor.UpperLeft;
 			float width = rect.width - Padding * 2;
-			float height = Text.CalcHeight(popupDef.description, width) + 5;
-			float descHeight = Mathf.Min(height, 50f);
+			float descHeight = rect.height / 2f;
 			float descY = rect.y + rect.height - descHeight;
 			Rect textRect = new Rect(rect.x + Padding, descY, width, descHeight);
 
