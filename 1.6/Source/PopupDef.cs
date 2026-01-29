@@ -64,6 +64,8 @@ namespace PopupFramework
 		[NoTranslate]
 		public string iconPath;
 
+		public float imageRatio = 0.5f;
+
 		private Texture2D cachedIcon;
 
 		public Texture2D Icon

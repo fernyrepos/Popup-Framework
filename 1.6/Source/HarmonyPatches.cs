@@ -1,5 +1,6 @@
 using HarmonyLib;
 using RimWorld;
+using System;
 using System.Reflection;
 using Verse;
 
@@ -13,7 +14,7 @@ namespace PopupFramework
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnGameStartup);
 		}
 	}
-	
+
 	[HarmonyPatch(typeof(WindowStack), nameof(WindowStack.Notify_GameStartDialogClosed))]
 	public static class WindowStack_Notify_GameStartDialogClosed_Patch
 	{
@@ -22,7 +23,7 @@ namespace PopupFramework
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnColonyStartup);
 		}
 	}
-	
+
 	[HarmonyPatch(typeof(Page_SelectStoryteller), nameof(Page_SelectStoryteller.CanDoNext))]
 	public static class Page_SelectStoryteller_CanDoNext_Patch
 	{
@@ -35,15 +36,6 @@ namespace PopupFramework
 		}
 	}
 
-	[HarmonyPatch(typeof(Page_SelectScenario), nameof(Page_SelectScenario.PreOpen))]
-	public static class Page_SelectScenario_PreOpen_Patch
-	{
-		public static void Postfix()
-		{
-			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnNewColonyButton);
-		}
-	}
-
 	[HarmonyPatch(typeof(Page_ModsConfig), nameof(Page_ModsConfig.PreOpen))]
 	public static class Page_ModsConfig_PreOpen_Patch
 	{
@@ -52,7 +44,7 @@ namespace PopupFramework
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnModsButton);
 		}
 	}
-	
+
 	[HarmonyPatch(typeof(Window), nameof(Window.PreOpen))]
 	public static class Window_PreOpen_Patch
 	{
@@ -73,7 +65,7 @@ namespace PopupFramework
 			PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnCreateWorld);
 		}
 	}
-	
+
 	[HarmonyPatch(typeof(Zone), nameof(Zone.PostRegister))]
 	public static class Zone_PostRegister_Patch
 	{
@@ -234,6 +226,23 @@ namespace PopupFramework
 					PopupUtility.TryShowPopup(scenarioDef);
 					break;
 				}
+			}
+		}
+	}
+
+	[HarmonyPatch(typeof(ListableOption), MethodType.Constructor, new Type[] { typeof(string), typeof(Action), typeof(string) })]
+	public static class ListableOption_Constructor_Patch
+	{
+		public static void Postfix(ListableOption __instance, string label)
+		{
+			if (label == "NewColony".Translate())
+			{
+				Action originalAction = __instance.action;
+				__instance.action = delegate
+				{
+					originalAction();
+					PopupUtility.TryShowPopupByTrigger(PopupTrigger.OnNewColonyButton);
+				};
 			}
 		}
 	}
