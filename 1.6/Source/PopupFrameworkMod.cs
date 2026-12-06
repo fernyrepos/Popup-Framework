@@ -11,7 +11,7 @@ namespace PopupFramework
 
 		public PopupFrameworkMod(ModContentPack pack) : base(pack)
 		{
-			new Harmony("PopupFrameworkMod").PatchAll();
+			new Harmony("PopupFrameworkMod").PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
 			settings = GetSettings<PopupFrameworkSettings>();
 		}
 
